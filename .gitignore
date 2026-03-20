@@ -28,7 +28,8 @@ out/
 bin/
 !**/src/main/**/bin/
 !**/src/test/**/bin/
-src/test/properties
+src/test/resources/properties
+
 
 ### NetBeans ###
 /nbproject/private/
