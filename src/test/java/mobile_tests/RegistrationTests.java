@@ -1,5 +1,6 @@
 package mobile_tests;
 
+import data_provaders.UserDataProviders;
 import dto.User;
 import org.testng.Assert;
 import org.testng.annotations.BeforeMethod;
@@ -72,6 +73,21 @@ public class RegistrationTests extends TestBase{
                 ("User already exists", 5));
     }
 
+    @Test(dataProvider = "userProvidersFromUsers_Wrong_Password",dataProviderClass = UserDataProviders.class)
+    public void registrationNegativeTestWrongPasswordAllPatternsWith_DP(User user) {
 
+        loginRegistrationScreen.typeLoginRegistrationForm(user);
+        loginRegistrationScreen.clickBtnRegistration();
+        Assert.assertTrue(new ErrorScreen(driver)
+                .validateTextInError("password= At least 8 characters; Must contain at least 1 uppercase letter", 5));
+    }
 
+    @Test(dataProvider = "userProvidersFromUsers_Wrong_Email",dataProviderClass = UserDataProviders.class)
+    public void registrationNegativeTestWrongEmailWith_DP(User user) {
+
+        loginRegistrationScreen.typeLoginRegistrationForm(user);
+        loginRegistrationScreen.clickBtnRegistration();
+        Assert.assertTrue(new ErrorScreen(driver)
+                .validateTextInError("username=must be a well-", 5));
+    }
 }

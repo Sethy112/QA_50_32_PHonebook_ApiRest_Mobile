@@ -86,4 +86,26 @@ public class AddNewContactTests extends TestBase{
         Assert.assertTrue(new ErrorScreen(driver)
                 .validateTextInError("not be blank", 5));
     }
+    @Test(dataProvider = "dataProviderFromFile", dataProviderClass = ContactDataProvider.class)
+    public void addNewContactPositiveTest_WithDP(Contact contact) {
+        addNewContactScreen.typeContactForm(contact);
+        addNewContactScreen.clickBtnCreate();
+        Assert.assertTrue(contactListScreen.isTextInMessageContactWasAddedPresent("Contact was added!",3));
+    }
+
+    @Test(dataProvider = "dataProviderFromWrongEmail", dataProviderClass = ContactDataProvider.class)
+    public void addNewContactNegativeTest_Wrong_Email_DP(Contact contact) {
+        addNewContactScreen.typeContactForm(contact);
+        addNewContactScreen.clickBtnCreate();
+        Assert.assertTrue(new ErrorScreen(driver)
+                .validateTextInError("email=must be a well-",3));
+    }
+
+    @Test(dataProvider = "dataProviderFromWrongPhone", dataProviderClass = ContactDataProvider.class)
+    public void addNewContactNegativeTest_Wrong_Phone_DP(Contact contact) {
+        addNewContactScreen.typeContactForm(contact);
+        addNewContactScreen.clickBtnCreate();
+        Assert.assertTrue(new ErrorScreen(driver)
+                .validateTextInError("phone=Phone number must contain",3));
+    }
 }

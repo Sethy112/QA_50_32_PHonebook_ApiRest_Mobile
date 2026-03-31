@@ -18,10 +18,10 @@ public class ContactDataProvider {
     @DataProvider
     public Iterator<Contact> dataProviderFromFile() {
         List<Contact> list = new ArrayList<>();
-//        Contact contact = positiveContact();
+        Contact contact = positiveContact();
         try (BufferedReader bufferedReader
                      = new BufferedReader(new FileReader
-                ("src/test/resources/data_csv/data_contacts.csv"))) {
+                ("src/test/resources/data_csv/data_contactss.csv"))) {
             String line = bufferedReader.readLine();
             while (line != null) {
                 String[] splitArray = line.split(",");

@@ -27,10 +27,5 @@ public class UserFactory {
          User user = new User(faker.internet().emailAddress(),getProperty("base.properties", "password1"));
          return  user;
      }
-     public static User positiveUserFor_DP(){
-         return User.builder()
-                 .username(faker.internet().emailAddress())
-                 .password(getProperty("base.properties", "password1")
-                         .build();
-    }
+
 }
