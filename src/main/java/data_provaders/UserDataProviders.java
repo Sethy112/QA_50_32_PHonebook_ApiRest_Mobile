@@ -1,6 +1,5 @@
 package data_provaders;
 
-import dto.Contact;
 import dto.User;
 import org.testng.annotations.DataProvider;
 
@@ -11,10 +10,8 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
-import static utils.ContactFactory.*;
-import static utils.ContactFactory.positiveContact;
 
-public class UserDataProvaiders {
+public class UserDataProviders {
 
 
     @DataProvider
