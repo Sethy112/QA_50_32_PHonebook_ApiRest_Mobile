@@ -1,5 +1,6 @@
 package mobile_tests;
 
+import data_provaders.ContactDataProvider;
 import dto.Contact;
 import dto.User;
 import org.testng.Assert;
@@ -77,5 +78,12 @@ public class AddNewContactTests extends TestBase{
         Assert.assertTrue(new ErrorScreen(driver)
                 .validateTextInError("not be blank", 5));
     }
-
+    @Test(dataProvider = "dataProviderFromFile_Wrong_EmptyField",
+            dataProviderClass = ContactDataProvider.class)
+    public void addNewContactNegativeTest_Empty_Field_WithDP(Contact contact) {
+        addNewContactScreen.typeContactForm(contact);
+        addNewContactScreen.clickBtnCreate();
+        Assert.assertTrue(new ErrorScreen(driver)
+                .validateTextInError("not be blank", 5));
+    }
 }
